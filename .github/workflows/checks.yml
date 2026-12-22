@@ -1,0 +1,15 @@
+name: Check shift journal
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/core.test.js
+      - run: node --check src/ui.js
+      - run: python3 fixtures/shift.py && python3 build.py && git diff --exit-code

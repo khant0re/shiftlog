@@ -1,0 +1,511 @@
+[
+  {
+    "id": "184",
+    "title": "Снова заблокирована учётная запись",
+    "group": "identity",
+    "subject": "m.sarin",
+    "lead": "Ошибки с print-03 идут каждые 15 минут. Проверь, какое задание запускается по расписанию и под чьей учётной записью. Смена пароля пока только гипотеза.",
+    "events": [
+      {
+        "id": "184.1",
+        "timestamp": "2026-06-16T08:47:11+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Запрос смены пароля"
+        },
+        "data": {
+          "source": "desk-17",
+          "subject": "m.sarin",
+          "detail": "Запрос принят. Результат смены в этом журнале не виден.",
+          "win": {
+            "system": {
+              "eventID": "4723"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.2",
+        "timestamp": "2026-06-16T08:49:02+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Успешный вход"
+        },
+        "data": {
+          "source": "desk-17",
+          "subject": "m.sarin",
+          "detail": "Интерактивный вход с рабочего места.",
+          "win": {
+            "system": {
+              "eventID": "4624"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.3",
+        "timestamp": "2026-06-16T09:00:01+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Ошибка входа"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Сетевой вход. Неверный пароль.",
+          "win": {
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.4",
+        "timestamp": "2026-06-16T09:15:01+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Ошибка входа"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Сетевой вход. Неверный пароль.",
+          "win": {
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.5",
+        "timestamp": "2026-06-16T09:30:01+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Ошибка входа"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Сетевой вход. Неверный пароль.",
+          "win": {
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.6",
+        "timestamp": "2026-06-16T09:30:02+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 12,
+          "description": "Блокировка"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Контроллер заблокировал учётную запись.",
+          "win": {
+            "system": {
+              "eventID": "4740"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.7",
+        "timestamp": "2026-06-16T09:37:23+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 4,
+          "description": "Разблокировка"
+        },
+        "data": {
+          "source": "helpdesk-01",
+          "subject": "m.sarin",
+          "detail": "Оператор восстановил доступ по заявке HD-482.",
+          "win": {
+            "system": {
+              "eventID": "4767"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.8",
+        "timestamp": "2026-06-16T09:45:01+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Ошибка входа"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Та же учётная запись и тот же источник после разблокировки.",
+          "win": {
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.9",
+        "timestamp": "2026-06-16T10:00:01+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Ошибка входа"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Сетевой вход. Неверный пароль.",
+          "win": {
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.10",
+        "timestamp": "2026-06-16T10:15:01+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Ошибка входа"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Сетевой вход. Неверный пароль.",
+          "win": {
+            "system": {
+              "eventID": "4625"
+            }
+          }
+        }
+      },
+      {
+        "id": "184.11",
+        "timestamp": "2026-06-16T10:15:02+05:00",
+        "agent": {
+          "name": "dc-02"
+        },
+        "rule": {
+          "level": 12,
+          "description": "Повторная блокировка"
+        },
+        "data": {
+          "source": "print-03",
+          "subject": "m.sarin",
+          "detail": "Оператору пришло повторное обращение HD-482.",
+          "win": {
+            "system": {
+              "eventID": "4740"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "183",
+    "title": "Новый участник локальной группы",
+    "group": "identity",
+    "subject": "svc.install",
+    "lead": "В заявке CH-61 указан другой компьютер. Сверь с владельцем развёртывания список целевых устройств. Короткое членство само по себе не подтверждает согласование.",
+    "events": [
+      {
+        "id": "183.1",
+        "timestamp": "2026-06-16T10:03:30+05:00",
+        "agent": {
+          "name": "desk-42"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Вход"
+        },
+        "data": {
+          "source": "deploy-01",
+          "subject": "svc.install",
+          "detail": "Вход служебной учётной записи.",
+          "win": {
+            "system": {
+              "eventID": "4624"
+            }
+          }
+        }
+      },
+      {
+        "id": "183.2",
+        "timestamp": "2026-06-16T10:04:08+05:00",
+        "agent": {
+          "name": "desk-42"
+        },
+        "rule": {
+          "level": 11,
+          "description": "Добавлен участник"
+        },
+        "data": {
+          "source": "deploy-01",
+          "subject": "svc.install",
+          "detail": "Группа Administrators. Добавлен lab.support.",
+          "win": {
+            "system": {
+              "eventID": "4732"
+            }
+          }
+        }
+      },
+      {
+        "id": "183.3",
+        "timestamp": "2026-06-16T10:07:52+05:00",
+        "agent": {
+          "name": "desk-42"
+        },
+        "rule": {
+          "level": 6,
+          "description": "Удалён участник"
+        },
+        "data": {
+          "source": "deploy-01",
+          "subject": "svc.install",
+          "detail": "lab.support удалён из группы Administrators.",
+          "win": {
+            "system": {
+              "eventID": "4733"
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "182",
+    "title": "Изменён файл конфигурации",
+    "group": "files",
+    "subject": "edge-02",
+    "lead": "Окно CH-59 открыто с 09:45 до 10:00. Сравни фактическую версию файла с утверждённой сборкой.",
+    "events": [
+      {
+        "id": "182.1",
+        "timestamp": "2026-06-16T09:48:20+05:00",
+        "agent": {
+          "name": "edge-02"
+        },
+        "rule": {
+          "level": 7,
+          "description": "Изменение"
+        },
+        "data": {
+          "source": "deploy-01",
+          "subject": "edge-02",
+          "detail": "/etc/nginx/conf.d/shop.conf · изменено содержимое.",
+          "kind": "FIM"
+        }
+      },
+      {
+        "id": "182.2",
+        "timestamp": "2026-06-16T09:48:24+05:00",
+        "agent": {
+          "name": "edge-02"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Перезагрузка конфигурации"
+        },
+        "data": {
+          "source": "edge-02",
+          "subject": "edge-02",
+          "detail": "nginx применил настройки без ошибок.",
+          "kind": "SYS"
+        }
+      }
+    ]
+  },
+  {
+    "id": "181",
+    "title": "Неудачные входы через VPN",
+    "group": "network",
+    "subject": "a.nur",
+    "lead": "Один адрес у всех трёх событий. Спроси пользователя, узнаёт ли он подключение. Успешный второй фактор не исключает ошибочного подтверждения.",
+    "events": [
+      {
+        "id": "181.1",
+        "timestamp": "2026-06-16T09:20:03+05:00",
+        "agent": {
+          "name": "vpn-01"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Отказ"
+        },
+        "data": {
+          "source": "192.0.2.36",
+          "subject": "a.nur",
+          "detail": "Пароль отклонён.",
+          "kind": "VPN"
+        }
+      },
+      {
+        "id": "181.2",
+        "timestamp": "2026-06-16T09:20:26+05:00",
+        "agent": {
+          "name": "vpn-01"
+        },
+        "rule": {
+          "level": 5,
+          "description": "Отказ"
+        },
+        "data": {
+          "source": "192.0.2.36",
+          "subject": "a.nur",
+          "detail": "Пароль отклонён повторно.",
+          "kind": "VPN"
+        }
+      },
+      {
+        "id": "181.3",
+        "timestamp": "2026-06-16T09:22:08+05:00",
+        "agent": {
+          "name": "vpn-01"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Подключение"
+        },
+        "data": {
+          "source": "192.0.2.36",
+          "subject": "a.nur",
+          "detail": "Второй фактор подтверждён. Открыта сессия.",
+          "kind": "VPN"
+        }
+      }
+    ]
+  },
+  {
+    "id": "180",
+    "title": "Пропала связь с агентом",
+    "group": "health",
+    "subject": "stock-07",
+    "lead": "В журнале склада указана замена коммутатора. Сверь интервал работ и проверь полноту событий за этот период.",
+    "events": [
+      {
+        "id": "180.1",
+        "timestamp": "2026-06-16T08:55:00+05:00",
+        "agent": {
+          "name": "stock-07"
+        },
+        "rule": {
+          "level": 6,
+          "description": "Нет связи"
+        },
+        "data": {
+          "source": "collector",
+          "subject": "stock-07",
+          "detail": "Последнее сообщение получено в 08:50.",
+          "kind": "AGENT"
+        }
+      },
+      {
+        "id": "180.2",
+        "timestamp": "2026-06-16T09:08:00+05:00",
+        "agent": {
+          "name": "stock-07"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Связь восстановлена"
+        },
+        "data": {
+          "source": "collector",
+          "subject": "stock-07",
+          "detail": "Агент передал накопленные сообщения.",
+          "kind": "AGENT"
+        }
+      }
+    ]
+  },
+  {
+    "id": "179",
+    "title": "Вход в нерабочее время",
+    "group": "identity",
+    "subject": "d.lee",
+    "lead": "Проверь расписание ранней смены. Время за пределами обычного графика — единственный повод для проверки.",
+    "events": [
+      {
+        "id": "179.1",
+        "timestamp": "2026-06-16T08:02:19+05:00",
+        "agent": {
+          "name": "desk-05"
+        },
+        "rule": {
+          "level": 4,
+          "description": "Успешный вход"
+        },
+        "data": {
+          "source": "desk-05",
+          "subject": "d.lee",
+          "detail": "Начало интерактивной сессии до открытия офиса.",
+          "win": {
+            "system": {
+              "eventID": "4624"
+            }
+          }
+        }
+      },
+      {
+        "id": "179.2",
+        "timestamp": "2026-06-16T08:12:33+05:00",
+        "agent": {
+          "name": "desk-05"
+        },
+        "rule": {
+          "level": 3,
+          "description": "Выход"
+        },
+        "data": {
+          "source": "desk-05",
+          "subject": "d.lee",
+          "detail": "Сессия завершена.",
+          "win": {
+            "system": {
+              "eventID": "4634"
+            }
+          }
+        }
+      }
+    ]
+  }
+]

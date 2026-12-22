@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пересменка · Журнал SOC</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f2f1eb;color:#202b2b;font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--line:#d8d9d1;--teal:#115c57;--rust:#ad4528;--paper:#fffefa;--grey:#5c6c6b}
+button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #c97b3f;outline-offset:1px}
+header,.date,footer,.filters,.meta,.row,.decision,.actions{display:flex;align-items:center;gap:12px}
+header{background:#163938;color:#fcfbf3;padding:15px max(4%,calc((100vw - 1380px)/2));gap:24px}header span{color:#c3d5ce;font-size:13px}.brand{font:bold 24px Georgia,serif;letter-spacing:-.6px}.brand b{color:#ffac7e;font:bold italic 26px Arial;letter-spacing:-2px;margin-right:7px}header button{margin-left:auto;border:1px solid #698784;padding:7px 13px;border-radius:4px;font-size:13px}header button:hover{background:#295350}
+main{max-width:1380px;width:92%;margin:auto}.date{padding:25px 0 18px;flex-wrap:wrap;gap:8px 20px}.date span,footer,.meta,.row,.axis,.hint,.actions{font-size:13px;color:var(--grey)}h1,h2,h3,p{margin:0}h1{font:normal 32px Georgia,serif;letter-spacing:-.9px}#count{margin-left:auto}.layout{display:grid;grid-template-columns:minmax(300px,30%) 1fr;gap:18px;align-items:start}
+aside,article{border:1px solid var(--line);background:var(--paper);border-radius:5px;overflow:hidden}.tools{padding:14px;background:#f8f8f3}.filters{gap:7px;margin-top:8px}input,select,textarea{border:1px solid #ced3ca;border-radius:3px;background:white;padding:9px;width:100%;min-width:0;font-size:14px}select{padding:7px}.ticket{display:block;text-align:left;width:100%;padding:15px 17px;border-top:1px solid var(--line)}.ticket:hover,.event:hover{background:#f1f4ee}.ticket[aria-current=true]{background:#e2efe9;box-shadow:inset 4px 0 var(--teal)}.ticket strong{display:block;margin:6px 0;font-weight:600;font-size:15px}.row{gap:9px}.row>*:last-child,.meta>*:last-child{margin-left:auto}.mono,time,code,.priority,.axis{font:13px ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums}.priority{font-weight:bold;color:#566463}.P1{color:var(--rust)}.P2{color:#8c600b}
+article{padding:24px 28px;min-width:0}.meta{flex-wrap:wrap}.meta .mono{color:var(--teal)}h2{font:normal clamp(24px,2.1vw,34px)/1.15 Georgia,serif;margin:12px 0 8px;letter-spacing:-.5px}.lead{max-width:78ch;color:#495857;font-size:14px}.chart{display:flex;align-items:flex-end;margin-top:22px;gap:2px;border-bottom:1px solid #849691;height:64px;background:repeating-linear-gradient(to top,transparent 0 20px,#efefe9 20px 21px)}.bar{flex:1;height:100%;padding:0;display:flex;align-items:end;justify-content:center}.bar span{display:block;width:85%;background:#398176;height:3px}.bar.hot span{background:#c65d39}.bar:hover,.bar.chosen{background:#efe1c9}.axis{display:flex;justify-content:space-between;margin:6px 0 14px;font-size:11px}.pattern{border-left:3px solid #bc5735;background:#fbefe4;padding:9px 12px;font-size:14px;margin:12px 0}.section{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:21px 0 9px}h3{font-size:16px}.section button,.actions button{color:var(--teal);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:4px}
+.event{display:grid;grid-template-columns:78px 57px minmax(95px,1fr) 2fr;align-items:center;gap:8px;width:100%;border-bottom:1px solid #e6e7df;padding:9px 6px;text-align:left;font-size:13px}.event span{overflow-wrap:anywhere}.event[aria-expanded=true]{background:#eaf1ec}.event.head{background:#f1f2ed;color:var(--grey);font-size:12px}.event.head:hover{background:#f1f2ed}.hottext{color:var(--rust);font-weight:600}.detail{padding:12px 16px;background:#f7f8f4;border-bottom:1px solid var(--line);font-size:13px}.detail p{margin-bottom:5px}summary{cursor:pointer;color:var(--teal)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.decision{align-items:flex-start;flex-wrap:wrap;gap:12px}.decision label{flex:1;min-width:160px;font-size:13px}.decision select,textarea{display:block;margin-top:5px}.note{display:block;margin-top:14px;font-size:13px}textarea{resize:vertical;min-height:76px}.actions{justify-content:space-between;flex-wrap:wrap;margin-top:10px}.actions .save{background:var(--teal);color:white;padding:9px 18px;border-radius:3px;text-decoration:none}.actions .save:hover{background:#10423e}.empty{padding:28px;color:var(--grey)}footer{justify-content:space-between;flex-wrap:wrap;padding:15px 0 25px}
+@media(max-width:940px){main{width:96%}.layout{grid-template-columns:280px 1fr;gap:10px}article{padding:18px}.event{grid-template-columns:70px 43px 1fr 1.5fr;gap:5px}}
+@media(max-width:760px){header{gap:4px;padding:12px}header span{display:none}.brand{font-size:21px}.layout{display:block}aside{margin-bottom:14px}#queue{max-height:236px;overflow:auto}.ticket{padding:10px 14px}.date{padding:17px 4px}#count{margin:0}.event{grid-template-columns:67px 42px 1fr}.event span:last-child{grid-column:1/-1}.event.head span:last-child{display:none}article{padding:15px}.meta{gap:6px}.axis{font-size:10px}footer{padding:15px 4px}}
+</style>
+<header><div class="brand"><b>///</b> Пересменка</div><span>Журнал SOC · учебная смена</span><button id="export">Скачать сводку ↓</button></header>
+<main>
+<div class="date"><h1>16 июня 2026</h1><span>08:00 — 10:30 &nbsp; / &nbsp; Алматы · UTC+5</span><span id="count"></span></div>
+<div class="layout">
+<aside><div class="tools"><input id="query" type="search" placeholder="Поиск по узлу, ID, логину…" aria-label="Поиск по делам">
+<div class="filters"><select id="phase" aria-label="Статус"><option value="">Все статусы</option><option>Открыто</option><option>В работе</option><option>Закрыто</option></select>
+<select id="group" aria-label="Источник"><option value="">Все группы</option><option value="identity">Доступ</option><option value="network">Сеть</option><option value="files">Файлы</option><option value="health">Агенты</option></select></div></div>
+<div id="queue"></div></aside>
+<article id="case"></article>
+</div>
+<footer>Вымышленные данные · 6 дел <span id="storage" role="status"></span></footer></main>
+<script>const cases=[{"id": "184", "title": "Снова заблокирована учётная запись", "group": "identity", "subject": "m.sarin", "lead": "Ошибки с print-03 идут каждые 15 минут. Проверь, какое задание запускается по расписанию и под чьей учётной записью. Смена пароля пока только гипотеза.", "events": [{"id": "184.1", "timestamp": "2026-06-16T08:47:11+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 3, "description": "Запрос смены пароля"}, "data": {"source": "desk-17", "subject": "m.sarin", "detail": "Запрос принят. Результат смены в этом журнале не виден.", "win": {"system": {"eventID": "4723"}}}}, {"id": "184.2", "timestamp": "2026-06-16T08:49:02+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 3, "description": "Успешный вход"}, "data": {"source": "desk-17", "subject": "m.sarin", "detail": "Интерактивный вход с рабочего места.", "win": {"system": {"eventID": "4624"}}}}, {"id": "184.3", "timestamp": "2026-06-16T09:00:01+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 5, "description": "Ошибка входа"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Сетевой вход. Неверный пароль.", "win": {"system": {"eventID": "4625"}}}}, {"id": "184.4", "timestamp": "2026-06-16T09:15:01+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 5, "description": "Ошибка входа"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Сетевой вход. Неверный пароль.", "win": {"system": {"eventID": "4625"}}}}, {"id": "184.5", "timestamp": "2026-06-16T09:30:01+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 5, "description": "Ошибка входа"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Сетевой вход. Неверный пароль.", "win": {"system": {"eventID": "4625"}}}}, {"id": "184.6", "timestamp": "2026-06-16T09:30:02+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 12, "description": "Блокировка"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Контроллер заблокировал учётную запись.", "win": {"system": {"eventID": "4740"}}}}, {"id": "184.7", "timestamp": "2026-06-16T09:37:23+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 4, "description": "Разблокировка"}, "data": {"source": "helpdesk-01", "subject": "m.sarin", "detail": "Оператор восстановил доступ по заявке HD-482.", "win": {"system": {"eventID": "4767"}}}}, {"id": "184.8", "timestamp": "2026-06-16T09:45:01+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 5, "description": "Ошибка входа"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Та же учётная запись и тот же источник после разблокировки.", "win": {"system": {"eventID": "4625"}}}}, {"id": "184.9", "timestamp": "2026-06-16T10:00:01+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 5, "description": "Ошибка входа"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Сетевой вход. Неверный пароль.", "win": {"system": {"eventID": "4625"}}}}, {"id": "184.10", "timestamp": "2026-06-16T10:15:01+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 5, "description": "Ошибка входа"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Сетевой вход. Неверный пароль.", "win": {"system": {"eventID": "4625"}}}}, {"id": "184.11", "timestamp": "2026-06-16T10:15:02+05:00", "agent": {"name": "dc-02"}, "rule": {"level": 12, "description": "Повторная блокировка"}, "data": {"source": "print-03", "subject": "m.sarin", "detail": "Оператору пришло повторное обращение HD-482.", "win": {"system": {"eventID": "4740"}}}}]}, {"id": "183", "title": "Новый участник локальной группы", "group": "identity", "subject": "svc.install", "lead": "В заявке CH-61 указан другой компьютер. Сверь с владельцем развёртывания список целевых устройств. Короткое членство само по себе не подтверждает согласование.", "events": [{"id": "183.1", "timestamp": "2026-06-16T10:03:30+05:00", "agent": {"name": "desk-42"}, "rule": {"level": 3, "description": "Вход"}, "data": {"source": "deploy-01", "subject": "svc.install", "detail": "Вход служебной учётной записи.", "win": {"system": {"eventID": "4624"}}}}, {"id": "183.2", "timestamp": "2026-06-16T10:04:08+05:00", "agent": {"name": "desk-42"}, "rule": {"level": 11, "description": "Добавлен участник"}, "data": {"source": "deploy-01", "subject": "svc.install", "detail": "Группа Administrators. Добавлен lab.support.", "win": {"system": {"eventID": "4732"}}}}, {"id": "183.3", "timestamp": "2026-06-16T10:07:52+05:00", "agent": {"name": "desk-42"}, "rule": {"level": 6, "description": "Удалён участник"}, "data": {"source": "deploy-01", "subject": "svc.install", "detail": "lab.support удалён из группы Administrators.", "win": {"system": {"eventID": "4733"}}}}]}, {"id": "182", "title": "Изменён файл конфигурации", "group": "files", "subject": "edge-02", "lead": "Окно CH-59 открыто с 09:45 до 10:00. Сравни фактическую версию файла с утверждённой сборкой.", "events": [{"id": "182.1", "timestamp": "2026-06-16T09:48:20+05:00", "agent": {"name": "edge-02"}, "rule": {"level": 7, "description": "Изменение"}, "data": {"source": "deploy-01", "subject": "edge-02", "detail": "/etc/nginx/conf.d/shop.conf · изменено содержимое.", "kind": "FIM"}}, {"id": "182.2", "timestamp": "2026-06-16T09:48:24+05:00", "agent": {"name": "edge-02"}, "rule": {"level": 3, "description": "Перезагрузка конфигурации"}, "data": {"source": "edge-02", "subject": "edge-02", "detail": "nginx применил настройки без ошибок.", "kind": "SYS"}}]}, {"id": "181", "title": "Неудачные входы через VPN", "group": "network", "subject": "a.nur", "lead": "Один адрес у всех трёх событий. Спроси пользователя, узнаёт ли он подключение. Успешный второй фактор не исключает ошибочного подтверждения.", "events": [{"id": "181.1", "timestamp": "2026-06-16T09:20:03+05:00", "agent": {"name": "vpn-01"}, "rule": {"level": 5, "description": "Отказ"}, "data": {"source": "192.0.2.36", "subject": "a.nur", "detail": "Пароль отклонён.", "kind": "VPN"}}, {"id": "181.2", "timestamp": "2026-06-16T09:20:26+05:00", "agent": {"name": "vpn-01"}, "rule": {"level": 5, "description": "Отказ"}, "data": {"source": "192.0.2.36", "subject": "a.nur", "detail": "Пароль отклонён повторно.", "kind": "VPN"}}, {"id": "181.3", "timestamp": "2026-06-16T09:22:08+05:00", "agent": {"name": "vpn-01"}, "rule": {"level": 3, "description": "Подключение"}, "data": {"source": "192.0.2.36", "subject": "a.nur", "detail": "Второй фактор подтверждён. Открыта сессия.", "kind": "VPN"}}]}, {"id": "180", "title": "Пропала связь с агентом", "group": "health", "subject": "stock-07", "lead": "В журнале склада указана замена коммутатора. Сверь интервал работ и проверь полноту событий за этот период.", "events": [{"id": "180.1", "timestamp": "2026-06-16T08:55:00+05:00", "agent": {"name": "stock-07"}, "rule": {"level": 6, "description": "Нет связи"}, "data": {"source": "collector", "subject": "stock-07", "detail": "Последнее сообщение получено в 08:50.", "kind": "AGENT"}}, {"id": "180.2", "timestamp": "2026-06-16T09:08:00+05:00", "agent": {"name": "stock-07"}, "rule": {"level": 3, "description": "Связь восстановлена"}, "data": {"source": "collector", "subject": "stock-07", "detail": "Агент передал накопленные сообщения.", "kind": "AGENT"}}]}, {"id": "179", "title": "Вход в нерабочее время", "group": "identity", "subject": "d.lee", "lead": "Проверь расписание ранней смены. Время за пределами обычного графика — единственный повод для проверки.", "events": [{"id": "179.1", "timestamp": "2026-06-16T08:02:19+05:00", "agent": {"name": "desk-05"}, "rule": {"level": 4, "description": "Успешный вход"}, "data": {"source": "desk-05", "subject": "d.lee", "detail": "Начало интерактивной сессии до открытия офиса.", "win": {"system": {"eventID": "4624"}}}}, {"id": "179.2", "timestamp": "2026-06-16T08:12:33+05:00", "agent": {"name": "desk-05"}, "rule": {"level": 3, "description": "Выход"}, "data": {"source": "desk-05", "subject": "d.lee", "detail": "Сессия завершена.", "win": {"system": {"eventID": "4634"}}}}]}];
+const phases = ["Открыто", "В работе", "Закрыто"];
+const groups = {identity:"Доступ", network:"Сеть", files:"Файлы", health:"Агенты"};
+const clock = e => e.timestamp.slice(11,19);
+const code = e => e.data.win?.system.eventID || e.data.kind;
+const level = c => Math.max(...c.events.map(e => e.rule.level));
+const priority = c => level(c)>=10 ? "P1" : level(c)>=6 ? "P2" : "P3";
+function matches(c, query) {
+  const values = [c.id, c.title, c.subject, groups[c.group], priority(c)];
+  for (const e of c.events) values.push(clock(e),code(e),e.rule.description,e.data.source,e.agent.name,e.data.detail);
+  const hay = values.join(" ").toLowerCase();
+  return query.toLowerCase().trim().split(/\s+/).every(word => hay.includes(word));
+}
+function intervals(c) {
+  const buckets = new Map();
+  for(const e of c.events.filter(e=>code(e)==="4625")){
+    const key=e.data.source;
+    if(!buckets.has(key)) buckets.set(key,[]);
+    buckets.get(key).push(Date.parse(e.timestamp));
+  }
+  return [...buckets].flatMap(([source,times])=>{
+    const gaps=times.slice(1).map((t,i)=>(t-times[i])/60000);
+    return gaps.length>=2 && gaps[0]>0 && gaps.every(n=>n===gaps[0]) ?
+      [{source,minutes:gaps[0],count:times.length}] : [];
+  });
+}
+function report(cases,state) {
+  return ["# Передача смены · 16.06.2026 · UTC+5","Учебные события, без производственных данных.",
+    ...cases.map(c=>{
+      const s=state[c.id];
+      return ["","## "+c.id+" · "+c.title, priority(c)+" / "+s.phase+" / "+c.subject,
+        "Событий: "+c.events.length+" · "+clock(c.events[0])+"–"+clock(c.events.at(-1)),
+        "Решение: "+(s.outcome||"не принято"),"Заметка: "+(s.note.trim()||"нет")].join("\n");
+    })].join("\n");
+}
+if(typeof module!=="undefined") module.exports={matches,intervals,priority,report};
+
+const $=id=>document.getElementById(id);
+const key="shiftlog:16jun:v1";
+const outcomes=["","Ложное срабатывание","Подтверждено","Штатная активность","Передано на проверку"];
+let saved={},persistent=true;
+try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch{persistent=false}
+const state={};
+for(const c of cases){
+  const item=saved[c.id];
+  state[c.id]=item && phases.includes(item.phase) && outcomes.includes(item.outcome) && typeof item.note==="string"
+    ? item : {phase:"Открыто",note:"",outcome:""};
+}
+let current=cases[0],bucket=null,dirty=false;
+const visible=()=>cases.filter(c=>matches(c,$("query").value)&&(!$("phase").value||$("phase").value===state[c.id].phase)&&(!$("group").value||c.group===$("group").value));
+function queue(){
+  const rows=visible();
+  $("count").textContent="Найдено "+rows.length+" из "+cases.length+" · Закрыто "+cases.filter(c=>state[c.id].phase==="Закрыто").length;
+  $("queue").innerHTML=rows.map(c=>`<button class="ticket" data-id="${c.id}" aria-current="${c===current}">
+    <div class="row"><b class="priority ${priority(c)}">${priority(c)}</b><span class="mono">#${c.id}</span><time>${clock(c.events.at(-1))}</time></div>
+    <strong>${c.title}</strong><div class="row"><span class="mono">${c.subject}</span><span>${state[c.id].phase}</span></div></button>`).join("")||'<p class="empty">Ничего не найдено. Измени поиск или фильтр.</p>';
+  for(const el of $("queue").querySelectorAll("button")) el.onclick=()=>{
+    const next=cases.find(c=>c.id===el.dataset.id);
+    if(next===current)return;
+    if(dirty&&!confirm("Отбросить несохранённые изменения?"))return;
+    current=next;render();queue();
+    if(innerWidth<760)$("case").scrollIntoView({block:"start"});
+  };
+}
+function bin(e){return Math.min(29,Math.floor((Date.parse(e.timestamp)-Date.parse("2026-06-16T08:00:00+05:00"))/300000))}
+function label(n){return String(8+Math.floor(n/12)).padStart(2,"0")+":"+String(n%12*5).padStart(2,"0")}
+function timeline(){
+  const all=current.events,rows=all.filter(e=>bucket===null||bin(e)===bucket);
+  const bins=Array.from({length:30},(_,i)=>all.filter(e=>bin(e)===i));
+  const max=Math.max(...bins.map(b=>b.length));
+  $("chart").innerHTML=bins.map((b,i)=>{
+    const text=label(i)+"–"+label(i+1)+" · событий "+b.length;
+    return `<button class="bar ${b.some(e=>e.rule.level>=10)?"hot":""} ${bucket===i?"chosen":""}" title="${text}" aria-label="${text}" aria-pressed="${bucket===i}" ${b.length?"":"disabled"}><span style="height:${Math.max(3,60*b.length/max)}px"></span></button>`;
+  }).join("");
+  [...$("chart").children].forEach((b,i)=>b.onclick=()=>{bucket=bucket===i?null:i;timeline()});
+  $("total").textContent="События · "+rows.length;
+  $("reset").hidden=bucket===null;
+  $("reset").textContent=bucket===null?"":"Снять фильтр "+label(bucket)+"–"+label(bucket+1);
+  $("reset").onclick=()=>{bucket=null;timeline()};
+  $("events").innerHTML='<div class="event head"><span>Время</span><span>Код</span><span>Источник</span><span>Событие</span></div>'+rows.map(e=>
+    `<button class="event" aria-expanded="false"><time>${clock(e)}</time><code>${code(e)}</code><span class="mono">${e.data.source}</span><span class="${e.rule.level>=10?"hottext":""}">${e.rule.description}</span></button><div hidden class="detail"><p>${e.data.detail}</p><p>Агент ${e.agent.name} · уровень ${e.rule.level} · ${e.id}</p><details><summary>Исходное событие JSON</summary><pre></pre></details></div>`).join("");
+  $("events").querySelectorAll("button").forEach((b,i)=>{
+    const d=b.nextElementSibling;
+    d.querySelector("pre").textContent=JSON.stringify(rows[i],null,2);
+    b.onclick=()=>{d.hidden=!d.hidden;b.setAttribute("aria-expanded",String(!d.hidden))};
+  });
+}
+function render(){
+  dirty=false;bucket=null;
+  if(!current){$("case").innerHTML='<p class="empty">Нет дел по выбранным условиям.</p>';return}
+  const c=current,s=state[c.id];
+  $("case").innerHTML=`<div class="meta"><b class="priority ${priority(c)}">${priority(c)}</b><span>Дело #${c.id} / ${groups[c.group]}</span><span class="mono">${c.subject}</span></div>
+    <h2>${c.title}</h2><p class="lead">${c.lead}</p>
+    <div class="chart" id="chart"></div><div class="axis">${[0,6,12,18,24,30].map(n=>"<span>"+label(n)+"</span>").join("")}</div>
+    <p class="hint">События за 5 минут · выбери столбец для фильтрации</p>
+    ${intervals(c).map(r=>`<p class="pattern">${r.source} · ошибок входа — ${r.count}, интервал — ${r.minutes} мин.</p>`).join("")}
+    <div class="section"><h3 id="total"></h3><button id="reset"></button></div>
+    <div id="events"></div><div class="section"><h3>Передача смены</h3></div>
+    <form id="edit"><div class="decision"><label>Статус<select id="status">${phases.map(p=>"<option>"+p+"</option>").join("")}</select></label>
+    <label>Решение<select id="result">${outcomes.map(p=>'<option value="'+p+'">'+(p||"Не принято")+'</option>').join("")}</select></label></div>
+    <label class="note">Заметка аналитика<textarea maxlength="2000" id="note" placeholder="Что проверено и что осталось выяснить?"></textarea></label>
+    <div class="actions"><span role="status" id="feedback"></span><button class="save">Сохранить</button></div></form>`;
+  timeline();
+  $("status").value=s.phase;$("result").value=s.outcome;$("note").value=s.note;
+  $("edit").oninput=()=>{dirty=true;$("feedback").textContent="Есть изменения"};
+  $("edit").onsubmit=e=>{
+    e.preventDefault();
+    const next={phase:$("status").value,outcome:$("result").value,note:$("note").value.trim()};
+    if(next.phase==="Закрыто"&&(!next.note||!next.outcome)){
+      $("feedback").textContent="Для закрытия укажи решение и причину.";return;
+    }
+    state[c.id]=next;dirty=false;
+    try{localStorage.setItem(key,JSON.stringify(state));persistent=true}catch{persistent=false}
+    storage();
+    $("feedback").textContent=persistent?"Сохранено в браузере":"Сохранено на время сеанса";
+    filter();
+  };
+}
+function storage(){$("storage").textContent=persistent?"Заметки хранятся в этом браузере":"Хранилище недоступно. Скачай сводку перед выходом."}
+let previous=["","",""];
+function filter(){
+  const controls=[$("query"),$("phase"),$("group")],rows=visible();
+  if(!rows.includes(current)){
+    if(dirty&&!confirm("Отбросить несохранённые изменения?")){
+      controls.forEach((el,i)=>el.value=previous[i]);return;
+    }
+    current=rows[0];render();
+  }
+  previous=controls.map(el=>el.value);queue();
+}
+for(const id of ["query","phase","group"])$(id).oninput=filter;
+$("export").onclick=()=>{
+  if(dirty){$("feedback").textContent="Сначала сохрани изменения.";$("feedback").scrollIntoView();return}
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([report(cases,state)],{type:"text/markdown;charset=utf-8"}));
+  a.download="shift-2026-06-16.md";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+storage();render();queue();
+
+</script></html>
